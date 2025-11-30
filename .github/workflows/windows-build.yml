@@ -1,0 +1,35 @@
+name: Windows Build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Setup NuGet
+      uses: NuGet/setup-nuget@v1
+
+    - name: Restore NuGet packages
+      run: nuget restore CoHKeyMasher\CoHKeyMasher.sln
+
+    - name: Build (Release)
+      run: msbuild CoHKeyMasher\CoHKeyMasher.csproj /p:Configuration=Release /t:Rebuild
+
+    - name: Pack Release ZIP
+      run: |
+        $out = (Get-ChildItem -Path CoHKeyMasher -Filter 'CoHKeyMasher.exe' -Recurse | Where-Object { $_.FullName -match '\\bin\\Release\\' } | Select-Object -First 1).DirectoryName
+        $zip = "$(pwd)\\CoHKeyMasher-Release.zip"
+        Compress-Archive -Path (Join-Path $out '*') -DestinationPath $zip -Force
+        Write-Host "ZIP=$zip"
+
+    - name: Upload artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: CoHKeyMasher-Release
+        path: CoHKeyMasher-Release.zip

@@ -1,0 +1,23 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sdf
+*.dbmdl
+
+# Build directories
+bin/
+obj/
+
+# NuGet
+*.nupkg
+
+# Logs
+*.log
+
+# Rider
+.idea/
+
+# Visual Studio Code
+.vscode/

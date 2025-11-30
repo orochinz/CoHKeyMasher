@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="BenchmarkSuite1/BenchmarkSuite1.csproj" />
+  <Project Path="CoHKeyMasher/CoHKeyMasher.csproj" Id="04f60512-d086-4106-99a4-95b7b06060db" />
+</Solution>
